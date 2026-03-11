@@ -1,0 +1,139 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-background text-text-primary font-sans;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-border rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-text-muted;
+  }
+
+  /* Selection */
+  ::selection {
+    @apply bg-accent/20;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center rounded-lg px-4 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent disabled:pointer-events-none disabled:opacity-50;
+  }
+
+  .btn-primary {
+    @apply btn bg-accent text-white hover:bg-accent-hover;
+  }
+
+  .btn-secondary {
+    @apply btn bg-sidebar text-text-primary hover:bg-border;
+  }
+
+  .btn-ghost {
+    @apply btn hover:bg-sidebar;
+  }
+
+  .input {
+    @apply flex w-full rounded-lg border border-border bg-sidebar px-3 py-2 text-sm placeholder:text-text-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .message-content {
+    @apply max-w-none text-text-primary;
+  }
+
+  .message-content h1,
+  .message-content h2,
+  .message-content h3,
+  .message-content h4,
+  .message-content h5,
+  .message-content h6 {
+    @apply text-text-primary font-semibold mt-4 mb-2;
+  }
+
+  .message-content p {
+    @apply text-text-primary leading-relaxed mb-4;
+  }
+
+  .message-content code {
+    @apply bg-border text-text-primary px-1.5 py-0.5 rounded text-sm;
+  }
+
+  .message-content pre {
+    @apply bg-sidebar border border-border rounded-lg p-4 overflow-x-auto mb-4;
+  }
+
+  .message-content pre code {
+    @apply bg-transparent p-0;
+  }
+
+  .message-content blockquote {
+    @apply border-l-4 border-accent pl-4 italic text-text-secondary my-4;
+  }
+
+  .message-content ul,
+  .message-content ol {
+    @apply text-text-primary mb-4 pl-6;
+  }
+
+  .message-content li {
+    @apply mb-1;
+  }
+
+  .message-content a {
+    @apply text-accent hover:text-accent-hover underline;
+  }
+
+  .message-content table {
+    @apply border-collapse border border-border mb-4 w-full;
+  }
+
+  .message-content th,
+  .message-content td {
+    @apply border border-border px-3 py-2 text-left;
+  }
+
+  .message-content th {
+    @apply bg-sidebar font-semibold;
+  }
+}
+
+@layer utilities {
+  .animate-typing {
+    animation: typing 1s steps(3, end) infinite;
+  }
+
+  @keyframes typing {
+    0%, 66% {
+      content: '.';
+    }
+    33% {
+      content: '..';
+    }
+    100% {
+      content: '...';
+    }
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-accent to-blue-400 bg-clip-text text-transparent;
+  }
+}
